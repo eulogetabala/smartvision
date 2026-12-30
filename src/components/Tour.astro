@@ -1,0 +1,33 @@
+---
+import { dim } from '../data/dim';
+import { services, projects } from '../data/site';
+const ring = [...projects.slice(0, 12).map((p) => `/ring/${p.slug}.webp`), '/ring/cese-spot.webp', '/ring/ciar-afforestation.webp'];
+---
+<section class="tour is-3d" data-ring={JSON.stringify(ring)} aria-label="Nos sept métiers">
+  <i class="tour__glow" aria-hidden="true"></i>
+  <div class="tour__gl" aria-hidden="true"></div>
+  <div class="tour__hero">
+    <h2 data-split="words">Sept métiers,<br /><em>un seul tour</em></h2>
+    <p>Faites défiler et entrez dans l'anneau de nos réalisations.</p>
+    <div class="tour__actions">
+      <a class="btn" href="/services.html" data-magnetic="0.25"><span>Tous nos services</span></a>
+    </div>
+  </div>
+  <div class="tour__hud" aria-hidden="true">
+    <svg viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="46" class="tour__ticks" pathLength="360" />
+      <g class="tour__needle"><circle cx="50" cy="4" r="4" /></g>
+    </svg>
+    <span data-deg>0°</span>
+  </div>
+  <ol class="tour__list">
+    {services.map((s) => (
+      <li class="tour__panel">
+        <img src={`/images/${s.image}.webp`} {...dim(`/images/${s.image}.webp`)} alt="" loading="lazy" class="tour__img" />
+        <h3>{s.short}</h3>
+        <p>{s.text}</p>
+        <p><a class="more" href={`/services.html#${s.id}`}>Découvrir ce service<span class="sr-only"> : {s.name}</span></a></p>
+      </li>
+    ))}
+  </ol>
+</section>

@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Posts from '../components/Posts.astro';
+import posts from '../data/posts.json';
+---
+<Base title="Blog" description="Les réflexions de Smart Vision Congo sur la communication, le branding, le marketing et la transformation digitale.">
+  <PageHead kicker="Blog" title="Idées, conseils et inspirations" lead="Nos réflexions sur la communication, le branding, le marketing et la transformation digitale." who="chantie-pp" note={['Chantie EBARA', 'Community manager']} />
+  <section class="journal wrap">
+    <Posts posts={posts} level="h2" />
+  </section>
+</Base>

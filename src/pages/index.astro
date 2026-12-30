@@ -1,0 +1,59 @@
+---
+import { dim } from '../data/dim';
+import Base from '../layouts/Base.astro';
+import Slider from '../components/Slider.astro';
+import Metiers from '../components/Metiers.astro';
+import Method from '../components/Method.astro';
+import Clients from '../components/Clients.astro';
+import Team from '../components/Team.astro';
+import Deco from '../components/Deco.astro';
+import Posts from '../components/Posts.astro';
+import { projects } from '../data/site';
+import posts from '../data/posts.json';
+const featured = ['ciar', 'amc-assurance', 'congo-handling', 'soluxad'].map((s) => projects.find((p) => p.slug === s)!);
+---
+<Base>
+  <Slider />
+  <section class="manifesto wrap">
+    <div class="manifesto__copy">
+      <p class="kicker">L'agence</p>
+      <p class="manifesto__text" data-light>Nous concilions les exigences du client avec la rigueur professionnelle, les réalités locales avec les avantages technologiques.</p>
+      <a class="btn btn--orange" href="/a-propos.html" data-magnetic="0.3"><span>Découvrir l'agence</span></a>
+    </div>
+    <div class="manifesto__art">
+      <i class="manifesto__disc" aria-hidden="true"></i>
+      <Deco tiles={false} />
+      <img class="manifesto__who" data-who src="/cut/joanna-pp.webp" alt="" loading="lazy" />
+      <p class="manifesto__chip" data-float><b>Joanna NGOMA</b><span>Assistante de direction & PMO</span></p>
+    </div>
+  </section>
+  <Metiers />
+  <Clients />
+  <section class="work wrap" aria-labelledby="work-t">
+    <header class="head">
+      <p class="kicker">Portfolio</p>
+      <h2 id="work-t" data-split="words">Des réalisations qui font la différence</h2>
+      <a class="btn" href="/portfolio.html" data-magnetic="0.3"><span>Tout le portfolio</span></a>
+    </header>
+    <ul class="work__grid">
+      {featured.map((p) => (
+        <li data-tilt>
+          <a href={`/portfolio.html#${p.slug}`} data-cursor="Voir">
+            <img src={`/images/portfolio/${p.slug}.webp`} {...dim(`/images/portfolio/${p.slug}.webp`)} alt={`Réalisation ${p.name}`} loading="lazy" />
+            <span class="work__label glass"><b>{p.name}</b><span>{p.kind}</span></span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+  <Method />
+  <Team />
+  <section class="journal wrap" aria-labelledby="j-t">
+    <header class="head">
+      <p class="kicker">Blog</p>
+      <h2 id="j-t" data-split="words">Idées et conseils</h2>
+      <a class="btn" href="/blog.html" data-magnetic="0.3"><span>Tous les articles</span></a>
+    </header>
+    <Posts posts={posts.slice(0, 3)} />
+  </section>
+</Base>

@@ -1,0 +1,16 @@
+---
+import Deco from './Deco.astro';
+const { title, lead, kicker, who, note } = Astro.props;
+---
+<header class:list={['phead', { 'phead--solo': !who }]}>
+  <div class="phead__stage stage">
+    <Deco />
+    <div class="phead__copy">
+      {kicker && <p class="kicker" data-reveal="fade" data-intro>{kicker}</p>}
+      <h1 data-split="words" data-intro set:html={title} />
+      {lead && <p class="lead" data-reveal="up" data-intro data-delay="0.25">{lead}</p>}
+    </div>
+    {who && <img class="phead__who" data-who src={`/cut/${who}.webp`} alt="" fetchpriority="high" />}
+    {note && <p class="phead__note glass" data-reveal="up" data-intro data-delay="0.5"><b>{note[0]}</b><span>{note[1]}</span></p>}
+  </div>
+</header>

@@ -1,0 +1,14 @@
+---
+import { dim } from '../data/dim';
+const { posts, level = 'h3' } = Astro.props;
+const H = level;
+---
+<ul class="posts">
+  {posts.map((a) => (
+    <li data-tilt><a href={`/blog/${a.slug}.html`} data-cursor="Lire">
+      <span class="posts__img"><img src={`/images/blog/${a.image}.webp`} {...dim(`/images/blog/${a.image}.webp`)} alt="" loading="lazy" /></span>
+      <span class="posts__meta">{a.cat}, {a.date}</span>
+      <H>{a.title}</H>
+    </a></li>
+  ))}
+</ul>

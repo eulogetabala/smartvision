@@ -1,0 +1,26 @@
+---
+import { dim } from '../data/dim';
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Method from '../components/Method.astro';
+import { services } from '../data/site';
+---
+<Base title="Services" description="Sept métiers sous le même toit à Brazzaville : conseil, événementiel, audiovisuel, création graphique, software, relations presse et community management.">
+  <PageHead kicker="Nos services" title="Sept métiers, un seul interlocuteur" lead="Nous apportons de la lumière à vos projets, avec une touche spéciale pour votre plus grande satisfaction." who="franck-pp" note={['Franck IBARA', 'Responsable créa & design']} />
+  <div class="svc wrap">
+    {services.map((s, i) => (
+      <section id={s.id} class="svc__item" style={`--k:${i}`}>
+        <div class="svc__card">
+          <div class="svc__copy">
+            <p class="svc__deg">{Math.round((i * 360) / services.length)}°</p>
+            <h2>{s.name}</h2>
+            <p>{s.text}</p>
+            <a class="btn" href="/contact.html" data-magnetic="0.3"><span>En parler<span class="sr-only"> : {s.name}</span></span></a>
+          </div>
+          <figure><img src={`/images/${s.image}.webp`} {...dim(`/images/${s.image}.webp`)} alt="" loading={i ? 'lazy' : 'eager'} /></figure>
+        </div>
+      </section>
+    ))}
+  </div>
+  <Method />
+</Base>

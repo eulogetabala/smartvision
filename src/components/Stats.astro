@@ -1,0 +1,6 @@
+---
+import { stats } from '../data/site';
+---
+<dl class="stats wrap">
+  {stats.map(([n, l]) => (<div class="glass" data-tilt><dt>{l}</dt><dd><span data-count={n}>{n}</span>+</dd></div>))}
+</dl>

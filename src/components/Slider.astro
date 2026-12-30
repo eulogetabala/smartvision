@@ -1,0 +1,206 @@
+---
+import { clients, site, stats } from '../data/site';
+const slides = [
+  { who: 'sthen', name: 'Sthen BANTOU', role: 'Chargée administrative, financière & RH', service: 'Conseil', title: ['Des marques', 'qui se voient', 'à 360°'], text: 'Basée à Brazzaville, Smart Vision est votre agence de communication et de transformation digitale.', href: '/services.html#conseil' },
+  { who: 'franck', name: 'Franck IBARA', role: 'Responsable créa & design', service: 'Création graphique', title: ['Des visuels', 'qui parlent', 'pour vous'], text: 'Logos, chartes, affiches, packaging et enseignes : une image vaut mille mots.', href: '/services.html#graphisme' },
+  { who: 'christ', name: 'Christ AMPHA', role: 'Graphiste & vidéaste', service: 'Audiovisuel', title: ['Des films', 'qui savent', 'raconter'], text: "Spots, films institutionnels et témoignages, de l'écriture au montage.", href: '/services.html#audiovisuel' },
+  { who: 'kitutu', name: 'Bienvenu KITUTU', role: 'Responsable pôle développement web & application', service: 'Logiciel', title: ['Le digital', 'taillé à', 'votre mesure'], text: 'Sites web, CRM et applications mobiles, quelle que soit la taille de votre entreprise.', href: '/services.html#logiciel' },
+  { who: 'chantie', name: 'Chantie EBARA', role: 'Community manager', service: 'Réseaux sociaux', title: ['Des réseaux', 'qui vivent', 'chaque jour'], text: 'Des contenus pensés pour votre cible, qui mettent en valeur votre marque.', href: '/services.html#social' },
+];
+const n = slides.length;
+---
+<section class="hx" aria-roledescription="carrousel" aria-label="Nos métiers et notre équipe">
+  <div class="hx__bg" aria-hidden="true"><i class="hx__glow"></i></div>
+  <div class="hx__tiles" aria-hidden="true">{Array.from({ length: 12 }, (_, i) => <i style={`--i:${i}`}></i>)}</div>
+  <div class="hx__rings" aria-hidden="true"><svg viewBox="0 0 200 200"><circle class="r-g" cx="100" cy="100" r="96" /><circle class="r-y" cx="103" cy="98" r="90" /><circle class="r-r" cx="96" cy="103" r="84" /></svg></div>
+
+  <div class="hx__people" aria-hidden="true">
+    {slides.map((s, i) => (
+      <div class:list={['hx__person', { 'is-on': i === 0 }]}>
+        <img src={`/hero/${s.who}.webp`} alt="" fetchpriority={i ? 'low' : 'high'} data-critical={i ? undefined : true} />
+        <p class="hx__tag"><b>{s.name}</b><span>{s.role}</span></p>
+      </div>
+    ))}
+  </div>
+
+  <div class="hx__copy">
+    <p class="hx__kicker">Agence de communication</p>
+    <div class="hx__slides">
+      {slides.map((s, i) => {
+        const H = i === 0 ? 'h1' : 'h2';
+        return (
+          <div class:list={['hx__slide', { 'is-on': i === 0 }]} role="group" aria-roledescription="diapositive" aria-label={`${i + 1} sur ${n}`}>
+            <H class="hx__title">{s.title.map((l) => <span><i>{l}</i></span>)}</H>
+            <p class="hx__text">{s.text}</p>
+            <div class="hx__actions">
+              <a class="btn btn--orange" href="/contact.html" data-magnetic="0.3"><span>Prendre rendez-vous</span></a>
+              <a class="btn" href={s.href} data-magnetic="0.3"><span>En savoir plus<span class="sr-only"> : {s.service}</span></span></a>
+            </div>
+          </div>
+        );
+      })}
+    </div>
+    <div class="hx__partners">
+      <p>Ils nous font confiance</p>
+      <div class="hx__logos" aria-hidden="true"><div data-loop="fwd">{[...clients, ...clients].map(([f]) => <img src={`/images/clients/${f}.webp`} alt="" width="700" height="300" />)}</div></div>
+    </div>
+  </div>
+
+  <div class="hx__do">
+    <p>/ nous faisons</p>
+    <ul>
+      {slides.map((s, i) => <li><button type="button" data-go={i} aria-current={i === 0 ? 'true' : undefined}>{s.service}</button></li>)}
+    </ul>
+  </div>
+
+  <div class="hx__cards">
+    <div class="hx__card hx__stats">
+      <div>
+        <b><span data-count={stats[0][0]}>{stats[0][0]}</span>+</b><small>{stats[0][1]}</small>
+        <a class="hx__pill" href="/portfolio.html">Voir le portfolio</a>
+      </div>
+      <div class="hx__fact">
+        <p><span>En chiffres</span><span data-num>01/{String(n).padStart(2, '0')}</span></p>
+        <span class="hx__bar"><i></i></span>
+        <b><span data-count={stats[2][0]}>{stats[2][0]}</span>+</b><small>{stats[2][1]} à Brazzaville</small>
+      </div>
+    </div>
+    <form class="hx__card hx__mail" data-quick={site.email}>
+      <p class="hx__mailt">Contact par e-mail</p>
+      <p>Laissez votre adresse, nous vous répondons.</p>
+      <label><span class="sr-only">Votre e-mail</span><input type="email" name="email" placeholder="Votre e-mail" autocomplete="email" required /></label>
+      <button type="submit" aria-label="Envoyer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7" /></svg></button>
+    </form>
+  </div>
+
+  <div class="hx__arrows">
+    <button type="button" data-step="-1" aria-label="Diapositive précédente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7" /></svg></button>
+    <button type="button" data-play aria-label="Mettre en pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M8 5v14M16 5v14" /><path class="i-play" d="M8 5l11 7-11 7z" /></svg></button>
+    <button type="button" data-step="1" aria-label="Diapositive suivante"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7" /></svg></button>
+  </div>
+</section>
+
+<script>
+  import { gsap } from 'gsap';
+  import { onPage, prefersReducedMotion } from '../engine';
+
+  onPage(({ intro }) => {
+    const root = document.querySelector<HTMLElement>('.hx');
+    if (!root) return;
+    const q = <T extends Element = HTMLElement>(s: string) => [...root.querySelectorAll<T & Element>(s)] as T[];
+    const reduce = prefersReducedMotion();
+    const slides = q('.hx__slide'), people = q('.hx__person'), dots = q<HTMLButtonElement>('[data-go]');
+    const num = root.querySelector<HTMLElement>('[data-num]')!;
+    const bar = root.querySelector<HTMLElement>('.hx__bar i')!;
+    const play = root.querySelector<HTMLButtonElement>('[data-play]')!;
+    const pad = (v: number) => String(v).padStart(2, '0');
+    let i = 0, paused = reduce, onScreen = true, busy = false;
+    let timer: gsap.core.Tween;
+
+    const lines = (s: HTMLElement) => s.querySelectorAll('.hx__title i');
+    const rest = (s: HTMLElement) => s.querySelectorAll('.hx__text, .hx__actions');
+    const textIn = (s: HTMLElement) => gsap.timeline()
+      .fromTo(lines(s), { yPercent: 120, rotation: 9 }, { yPercent: 0, rotation: 0, duration: 1.2, stagger: 0.1, ease: 'expo.out' })
+      .fromTo(rest(s), { y: 36, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.9, stagger: 0.08, ease: 'expo.out' }, 0.3);
+
+    const typing = () => !!root.querySelector('.hx__mail:focus-within, .hx__slide :focus-visible');
+    const sync = () => timer?.paused(paused || !onScreen || document.hidden || busy || typing());
+    const arm = () => {
+      timer?.kill();
+      timer = gsap.fromTo(bar, { scaleX: 0 }, { scaleX: 1, duration: 6, ease: 'none', onComplete: () => go(i + 1, 1) });
+      sync();
+    };
+
+    function go(to: number, dir: number) {
+      const next = (to + slides.length) % slides.length;
+      if (next === i || busy) return;
+      const a = i; i = next;
+      dots.forEach((d, k) => d.setAttribute('aria-current', String(k === i)));
+      num.textContent = `${pad(i + 1)}/${pad(slides.length)}`;
+      slides[i].classList.add('is-on'); people[i].classList.add('is-on');
+      if (reduce) { slides[a].classList.remove('is-on'); people[a].classList.remove('is-on'); arm(); return; }
+      busy = true; arm();
+      const oldImg = people[a].querySelector('img'), img = people[i].querySelector('img');
+      gsap.timeline({ onComplete: () => { slides[a].classList.remove('is-on'); people[a].classList.remove('is-on'); busy = false; sync(); } })
+        .to(lines(slides[a]), { yPercent: -120, rotation: -6, duration: 0.55, stagger: 0.05, ease: 'expo.in' }, 0)
+        .to(rest(slides[a]), { autoAlpha: 0, y: -20, duration: 0.35 }, 0)
+        .to(people[a].querySelector('.hx__tag'), { autoAlpha: 0, scale: 0.8, duration: 0.3 }, 0)
+        // le portrait sort en filé, le suivant arrive de l'autre côté
+        .to(oldImg, { xPercent: -55 * dir, scale: 0.9, rotation: -8 * dir, autoAlpha: 0, filter: 'blur(14px) brightness(1.6)', duration: 0.75, ease: 'expo.in' }, 0)
+        .fromTo(img, { xPercent: 65 * dir, scale: 1.18, rotation: 9 * dir, autoAlpha: 0, filter: 'blur(14px) brightness(1.8)' }, { xPercent: 0, scale: 1, rotation: 0, autoAlpha: 1, filter: 'blur(0px) brightness(1)', duration: 1.25, ease: 'expo.out' }, 0.55)
+        .fromTo(people[i].querySelector('.hx__tag'), { autoAlpha: 0, scale: 0.6, y: 30 }, { autoAlpha: 1, scale: 1, y: 0, duration: 0.8, ease: 'back.out(1.8)' }, 1.05)
+        .to('.hx__rings', { rotation: `+=${160 * dir}`, duration: 1.6, ease: 'expo.inOut' }, 0)
+        .fromTo('.hx__glow', { scale: 1 }, { scale: 1.45, duration: 0.7, ease: 'power2.inOut', yoyo: true, repeat: 1 }, 0)
+        .fromTo('.hx__tiles i', { scale: 1 }, { scale: 0, duration: 0.3, stagger: { each: 0.035, from: 'random' }, yoyo: true, repeat: 1 }, 0)
+        .fromTo('.hx__fact', { rotationY: 0 }, { rotationY: 360 * dir, duration: 1.3, ease: 'expo.inOut' }, 0.1)
+        .add(textIn(slides[i]), 0.65);
+    }
+
+    const click = (e: Event) => {
+      const b = (e.target as HTMLElement).closest('button');
+      if (!b) return;
+      if (b.dataset.go) go(Number(b.dataset.go), Number(b.dataset.go) > i ? 1 : -1);
+      if (b.dataset.step) go(i + Number(b.dataset.step), Number(b.dataset.step));
+      if (b.hasAttribute('data-play')) {
+        paused = !paused; root.classList.toggle('is-paused', paused);
+        play.setAttribute('aria-label', paused ? 'Lancer le défilement' : 'Mettre en pause'); sync();
+      }
+    };
+    const submit = (e: Event) => {
+      e.preventDefault();
+      const f = e.target as HTMLFormElement;
+      const mail = new FormData(f).get('email');
+      location.href = `mailto:${f.dataset.quick}?subject=${encodeURIComponent('Demande de contact')}&body=${encodeURIComponent(`Bonjour, merci de me recontacter à cette adresse : ${mail}`)}`;
+    };
+    let x0: number | null = null;
+    const down = (e: PointerEvent) => { x0 = (e.target as HTMLElement).closest('a, button, input') ? null : e.clientX; };
+    const up = (e: PointerEvent) => { if (x0 !== null && Math.abs(e.clientX - x0) > 50) go(i + (e.clientX < x0 ? 1 : -1), e.clientX < x0 ? 1 : -1); x0 = null; };
+    // profondeur : chaque plan suit le pointeur à sa vitesse
+    const layers = ([['.hx__bg', 10], ['.hx__rings', -30], ['.hx__tiles', 18], ['.hx__people', -20], ['.hx__cards', 14], ['.hx__do', 24]] as const)
+      .map(([s, d]) => { const el = root.querySelector(s); return { d, x: gsap.quickTo(el, 'x', { duration: 1, ease: 'power3' }), y: gsap.quickTo(el, 'y', { duration: 1, ease: 'power3' }) }; });
+    const move = (e: PointerEvent) => {
+      if (reduce || e.pointerType !== 'mouse') return;
+      const px = e.clientX / innerWidth - 0.5, py = e.clientY / innerHeight - 0.5;
+      layers.forEach((l) => { l.x(px * l.d); l.y(py * l.d * 0.5); });
+    };
+    const on: [string, EventListener][] = [['click', click], ['submit', submit], ['pointerdown', down as EventListener], ['pointerup', up as EventListener], ['pointermove', move as EventListener], ['focusin', () => sync()], ['focusout', () => sync()]];
+    on.forEach(([t, f]) => root.addEventListener(t, f));
+    document.addEventListener('visibilitychange', sync);
+    const io = new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; sync(); }, { threshold: 0.25 });
+    io.observe(root);
+    root.classList.toggle('is-paused', paused);
+    arm();
+
+    if (!reduce) {
+      // entrée en scène
+      intro
+        .fromTo('.hx__bg', { clipPath: 'circle(0% at 55% 55%)' }, { clipPath: 'circle(130% at 55% 55%)', duration: 1.5, ease: 'expo.inOut' }, 0)
+        .fromTo('.hx__rings', { scale: 0.2, rotation: -200, autoAlpha: 0 }, { scale: 1, rotation: 0, autoAlpha: 1, duration: 2, ease: 'expo.out' }, 0.4)
+        .fromTo(people[0].querySelector('img'), { yPercent: 40, scale: 1.2, autoAlpha: 0 }, { yPercent: 0, scale: 1, autoAlpha: 1, duration: 1.6, ease: 'expo.out' }, 0.6)
+        .fromTo('.hx__tiles i', { scale: 0, rotation: 45 }, { scale: 1, rotation: 0, duration: 0.8, stagger: { each: 0.05, from: 'random' }, ease: 'back.out(2)' }, 0.5)
+        .add(textIn(slides[0]), 0.7)
+        .fromTo('.hx__kicker, .hx__partners', { x: -60, autoAlpha: 0 }, { x: 0, autoAlpha: 1, duration: 1, stagger: 0.2, ease: 'expo.out' }, 0.9)
+        .fromTo('.hx__do li, .hx__do > p', { x: 80, autoAlpha: 0 }, { x: 0, autoAlpha: 1, duration: 0.9, stagger: 0.07, ease: 'expo.out' }, 1)
+        .fromTo('.hx__card', { y: 140, rotationX: -55, autoAlpha: 0 }, { y: 0, rotationX: 0, autoAlpha: 1, duration: 1.3, stagger: 0.15, ease: 'expo.out' }, 1)
+        .fromTo(people[0].querySelector('.hx__tag'), { autoAlpha: 0, scale: 0.5 }, { autoAlpha: 1, scale: 1, duration: 0.8, ease: 'back.out(2)' }, 1.6)
+        .fromTo('.hx__arrows button', { scale: 0 }, { scale: 1, duration: 0.6, stagger: 0.08, ease: 'back.out(2)' }, 1.4);
+      // ce qui respire au repos
+      gsap.to('.hx__rings circle', { rotation: 360, transformOrigin: '50% 50%', duration: (k) => 18 + k * 7, repeat: -1, ease: 'none' });
+      gsap.to('.hx__people', { scale: 1.025, transformOrigin: '50% 100%', duration: 3.4, yoyo: true, repeat: -1, ease: 'sine.inOut' });
+      gsap.to('.hx__card', { yPercent: -3, duration: 2.8, yoyo: true, repeat: -1, ease: 'sine.inOut', stagger: 0.9, delay: 3 });
+      gsap.to('.hx__tiles i', { opacity: 0.15, duration: 1.6, yoyo: true, repeat: -1, ease: 'sine.inOut', stagger: { each: 0.3, from: 'random' } });
+      // au défilement, les plans se séparent
+      const st = { trigger: root, start: 'top top', end: 'bottom top', scrub: true };
+      gsap.to('.hx__copy', { yPercent: -18, autoAlpha: 0.1, ease: 'none', scrollTrigger: st });
+      gsap.to('.hx__people img', { yPercent: 12, ease: 'none', scrollTrigger: st });
+      gsap.to('.hx__rings', { scale: 1.7, ease: 'none', scrollTrigger: st });
+      gsap.to('.hx__cards', { yPercent: -45, ease: 'none', scrollTrigger: st });
+    }
+
+    return () => {
+      timer.kill(); io.disconnect();
+      document.removeEventListener('visibilitychange', sync);
+      on.forEach(([t, f]) => root.removeEventListener(t, f));
+    };
+  });
+</script>

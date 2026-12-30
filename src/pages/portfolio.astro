@@ -1,0 +1,91 @@
+---
+import { dim } from '../data/dim';
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { projects, videos, site } from '../data/site';
+---
+<Base title="Portfolio" description="Spots vidéo, identités visuelles, enseignes, sites web et applications réalisés par Smart Vision Congo pour ses clients.">
+  <PageHead kicker="Portfolio" title="Notre savoir-faire" lead="Spots vidéo, identités visuelles, sites web et applications : une sélection de nos réalisations." who="christ" note={['Christ AMPHA', 'Graphiste & vidéaste']} />
+  <section class="videos wrap" aria-labelledby="v-t">
+    <h2 id="v-t" data-split="words">Spots, films et témoignages</h2>
+    <ul>
+      {videos.map((v) => (
+        <li data-tilt>
+          <button type="button" data-open data-yt={v.yt} data-file={v.file} data-title={`${v.client}, ${v.title}`} data-cursor="Lire">
+            <span class="thumb">
+              {v.img ? <img src={`/images/video/${v.img}.webp`} {...dim(`/images/video/${v.img}.webp`)} alt="" loading="lazy" /> : <span class="thumb__type">{v.title.replace('Témoignage de ', '')}</span>}
+              <i class="play" aria-hidden="true"></i>
+            </span>
+            <b>{v.title}</b><span>{v.client}, {v.time}</span>
+          </button>
+        </li>
+      ))}
+    </ul>
+    <a class="btn" href={site.socials[3][1]} target="_blank" rel="noopener"><span>Toutes nos vidéos sur YouTube</span></a>
+  </section>
+  <section class="grid wrap" aria-labelledby="p-t">
+    <div class="grid__head">
+      <h2 id="p-t" data-split="words">Design et digital</h2>
+      <div class="filters" role="group" aria-label="Filtrer les réalisations">
+        {['Tout', 'Design', 'Site web'].map((f, i) => <button type="button" data-filter={f} aria-pressed={i === 0 ? 'true' : 'false'}>{f}</button>)}
+      </div>
+    </div>
+    <ul>
+      {projects.map((p) => (
+        <li id={p.slug} data-kind={p.kind} data-tilt>
+          <button type="button" data-open data-img={`/images/portfolio/${p.slug}.webp`} data-url={p.url} data-title={p.name} data-cursor="Voir">
+            <span class="thumb"><img src={`/images/portfolio/${p.slug}.webp`} {...dim(`/images/portfolio/${p.slug}.webp`)} alt="" loading="lazy" /></span>
+            <b>{p.name}</b><span>{p.kind}</span>
+          </button>
+        </li>
+      ))}
+    </ul>
+  </section>
+  <dialog class="viewer" data-lenis-prevent aria-labelledby="viewer-t">
+    <div class="viewer__bar"><h2 id="viewer-t"></h2><a class="viewer__link" target="_blank" rel="noopener">Visiter le site</a><button type="button" data-close>Fermer</button></div>
+    <div class="viewer__body"></div>
+  </dialog>
+</Base>
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  import { onPage, stopScroll, startScroll, prefersReducedMotion } from '../engine';
+  onPage(() => {
+    const dlg = document.querySelector<HTMLDialogElement>('.viewer');
+    if (!dlg) return;
+    const body = dlg.querySelector<HTMLElement>('.viewer__body')!;
+    const link = dlg.querySelector<HTMLAnchorElement>('.viewer__link')!;
+    const click = (e: Event) => {
+      const t = e.target as HTMLElement;
+      const open = t.closest<HTMLElement>('[data-open]');
+      const filter = t.closest<HTMLElement>('[data-filter]');
+      if (filter) {
+        const f = filter.dataset.filter!;
+        document.querySelectorAll('[data-filter]').forEach((b) => b.setAttribute('aria-pressed', String(b === filter)));
+        const items = [...document.querySelectorAll<HTMLElement>('[data-kind]')];
+        items.forEach((li) => { li.hidden = f !== 'Tout' && li.dataset.kind !== f; });
+        const shown = items.filter((li) => !li.hidden);
+        gsap.set(shown, { autoAlpha: 1, y: 0 });
+        if (!prefersReducedMotion()) gsap.from(shown, { y: 60, rotation: 3, autoAlpha: 0, stagger: 0.04, duration: 0.7, ease: 'expo.out' });
+        ScrollTrigger.refresh();
+      }
+      if (open) {
+        const { yt, file, img, url, title } = open.dataset;
+        let node: HTMLElement;
+        if (yt) { const f = document.createElement('iframe'); f.src = `https://www.youtube-nocookie.com/embed/${yt}?autoplay=1&rel=0`; f.allow = 'autoplay; encrypted-media; fullscreen'; f.title = title!; node = f; }
+        else if (file) { const v = document.createElement('video'); v.src = file; v.controls = true; v.autoplay = true; v.playsInline = true; node = v; }
+        else { const i = document.createElement('img'); i.src = img!; i.alt = title!; node = i; }
+        body.replaceChildren(node);
+        dlg.querySelector('h2')!.textContent = title!;
+        link.hidden = !url; if (url) link.href = url;
+        dlg.showModal(); stopScroll();
+        if (!prefersReducedMotion()) gsap.fromTo(dlg, { clipPath: 'circle(0% at 50% 50%)' }, { clipPath: 'circle(100% at 50% 50%)', duration: 0.7, ease: 'expo.inOut', clearProps: 'clipPath' });
+      }
+      if (t.closest('[data-close]') || t === dlg) dlg.close();
+    };
+    const closed = () => { body.replaceChildren(); startScroll(); };
+    document.addEventListener('click', click);
+    dlg.addEventListener('close', closed);
+    return () => { document.removeEventListener('click', click); dlg.removeEventListener('close', closed); };
+  });
+</script>

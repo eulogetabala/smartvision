@@ -1,0 +1,24 @@
+---
+import { team } from '../data/site';
+---
+<section class="team" aria-labelledby="team-t">
+  <Fragment>
+    <header class="head wrap">
+      <p class="kicker">Notre équipe</p>
+      <h2 id="team-t">Les talents derrière Smart Vision</h2>
+    </header>
+    <div class="team__view">
+      <ul class="team__track">
+        {team.map(([name, role, img]) => (
+          <li tabindex="0">
+            <div class="team__frame">
+              <i class="team__back" aria-hidden="true"></i>
+              <img src={`/cut/${img}.webp`} alt={`Portrait de ${name}`} loading="lazy" />
+            </div>
+            <div class="team__id glass"><h3>{name}</h3><p>{role}</p></div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </Fragment>
+</section>

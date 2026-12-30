@@ -1,0 +1,42 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { site } from '../data/site';
+---
+<Base title="Contact" description="Écrivez, appelez ou passez nous voir au 93, avenue Gallieni, Mpila, Brazzaville. Smart Vision Congo répond rapidement.">
+  <PageHead kicker="Restons connectés" title="Nous sommes là pour vous" lead="Une question, un projet, une envie de collaborer ? Écrivez-nous, appelez-nous ou passez nous voir." who="streamer" />
+  <section class="contact wrap">
+    <div class="contact__info stage" data-reveal="up">
+      <h2>Nous joindre</h2>
+      <a class="big" href={`tel:${site.tel}`}>{site.phone}</a>
+      <a class="big" href={`mailto:${site.email}`}>{site.email}</a>
+      <p>{site.address}</p>
+    </div>
+    <form class="form glass" data-mail={site.email} action={`mailto:${site.email}`} method="post" enctype="text/plain">
+      <h2>Votre message</h2>
+      <label>Nom<input name="nom" autocomplete="name" required /></label>
+      <label>E-mail<input name="email" type="email" autocomplete="email" required /></label>
+      <label>Sujet<input name="sujet" required /></label>
+      <label>Message<textarea name="message" rows="5" required></textarea></label>
+      <button class="btn btn--orange" type="submit"><span>Envoyer</span></button>
+      <p role="status" class="form__status"></p>
+    </form>
+  </section>
+  <div class="map wrap"><iframe title="Carte : Smart Vision, avenue Gallieni à Brazzaville" loading="lazy" src="https://maps.google.com/maps?q=93%2C%20avenue%20galieni%20mpila&t=m&z=14&output=embed&iwloc=near"></iframe></div>
+</Base>
+<script>
+  import { onPage } from '../engine';
+  onPage(() => {
+    const form = document.querySelector<HTMLFormElement>('form[data-mail]');
+    if (!form) return;
+    const submit = (e: SubmitEvent) => {
+      e.preventDefault();
+      const d = new FormData(form);
+      const body = `${d.get('message')}\n\n${d.get('nom')}\n${d.get('email')}`;
+      location.href = `mailto:${form.dataset.mail}?subject=${encodeURIComponent(String(d.get('sujet')))}&body=${encodeURIComponent(body)}`;
+      form.querySelector('.form__status')!.textContent = `Votre messagerie va s'ouvrir avec le message prêt à partir. Sinon, écrivez à ${form.dataset.mail}.`;
+    };
+    form.addEventListener('submit', submit);
+    return () => form.removeEventListener('submit', submit);
+  });
+</script>

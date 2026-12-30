@@ -1,0 +1,16 @@
+---
+import { clients, stats } from '../data/site';
+---
+<section class="bento wrap" aria-labelledby="clients-t">
+  <header class="head">
+    <p class="kicker">Références</p>
+    <h2 id="clients-t" data-split="words">Ils nous font confiance</h2>
+  </header>
+  <ul class="bento__grid">
+    <li class="bento__big stage" data-tilt><Fragment><b><span data-count={stats[0][0]}>{stats[0][0]}</span>+</b><span>{stats[0][1]} accompagnés à Brazzaville et au-delà</span></Fragment></li>
+    {clients.map(([f, n]) => <li class="bento__logo"><img src={`/images/clients/${f}.webp`} alt={n} width="700" height="300" loading="lazy" /></li>)}
+    <li class="bento__stat glass"><b><span data-count={stats[2][0]}>{stats[2][0]}</span>+</b><span>{stats[2][1]}</span></li>
+    <li class="bento__stat glass"><b><span data-count={stats[3][0]}>{stats[3][0]}</span>+</b><span>{stats[3][1]}</span></li>
+    <li class="bento__stat bento__one glass"><b><span data-count={stats[1][0]}>{stats[1][0]}</span>+</b><span>{stats[1][1]}</span></li>
+  </ul>
+</section>

@@ -1,0 +1,78 @@
+---
+import { services } from '../data/site';
+import { dim } from '../data/dim';
+---
+<section class="metiers" aria-labelledby="metiers-t">
+  <header class="head wrap">
+    <p class="kicker">Nos services</p>
+    <h2 id="metiers-t">Sept métiers, une seule équipe</h2>
+    <a class="btn" href="/services.html" data-magnetic="0.3"><span>Tous nos services</span></a>
+  </header>
+  <ul class="slats wrap">
+    {services.map((s, i) => (
+      <li class:list={['slat', { 'is-on': i === 0 }]}>
+        <img src={`/images/${s.image}.webp`} {...dim(`/images/${s.image}.webp`)} alt="" loading="lazy" />
+        <button type="button" class="slat__tab" aria-expanded={i === 0 ? 'true' : 'false'} aria-controls={`slat-${s.id}`}>
+          <span class="slat__num">{String(i + 1).padStart(2, '0')}</span><span class="slat__name">{s.short}</span>
+        </button>
+        <div class="slat__body" id={`slat-${s.id}`}>
+          <h3>{s.name}</h3>
+          <p>{s.text}</p>
+          <a class="btn btn--orange" href={`/services.html#${s.id}`}><span>En savoir plus<span class="sr-only"> : {s.name}</span></span></a>
+        </div>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  import { onPage, prefersReducedMotion, scrollToTarget } from '../engine';
+
+  onPage(() => {
+    const root = document.querySelector<HTMLElement>('.metiers');
+    if (!root) return;
+    const slats = [...root.querySelectorAll<HTMLElement>('.slat')];
+    const reduce = prefersReducedMotion();
+    let active = 0;
+    const set = (i: number) => {
+      if (i === active) return;
+      active = i;
+      slats.forEach((s, k) => {
+        s.classList.toggle('is-on', k === i);
+        s.querySelector('button')!.setAttribute('aria-expanded', String(k === i));
+      });
+      if (reduce) return;
+      gsap.fromTo(slats[i].querySelectorAll('.slat__body > *'), { y: 40, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.8, stagger: 0.08, delay: 0.18, ease: 'expo.out', overwrite: true });
+      gsap.fromTo(slats[i].querySelector('img'), { scale: 1.35 }, { scale: 1, duration: 1.4, ease: 'expo.out', overwrite: true });
+    };
+
+    const mm = gsap.matchMedia();
+    let st: ScrollTrigger | undefined;
+    if (!reduce) {
+      mm.add('(min-width: 900px)', () => {
+        // la section reste en place : le défilement ouvre les volets un à un
+        st = ScrollTrigger.create({ trigger: root, start: 'top top', end: () => `+=${innerHeight * 2.6}`, pin: true, invalidateOnRefresh: true, refreshPriority: 1,
+          onUpdate: ({ progress }) => set(Math.min(slats.length - 1, Math.floor(progress * slats.length))) });
+        return () => { st = undefined; };
+      });
+      gsap.from(slats, { yPercent: 25, rotation: 4, autoAlpha: 0, duration: 1.1, stagger: 0.07, ease: 'expo.out', scrollTrigger: { trigger: root.querySelector('.slats'), start: 'top 85%' } });
+    }
+    const click = (e: Event) => {
+      const tab = (e.target as HTMLElement).closest('.slat__tab');
+      if (!tab) return;
+      const i = slats.indexOf(tab.parentElement as HTMLElement);
+      set(i);
+      // on aligne le défilement pour que le volet choisi reste ouvert
+      if (st) scrollToTarget(st.start + ((i + 0.5) / slats.length) * (st.end - st.start));
+    };
+    const over = (e: PointerEvent) => {
+      const s = (e.target as HTMLElement).closest<HTMLElement>('.slat');
+      if (s && e.pointerType === 'mouse') set(slats.indexOf(s));
+    };
+    root.addEventListener('click', click);
+    root.addEventListener('pointerover', over);
+    return () => { mm.revert(); root.removeEventListener('click', click); root.removeEventListener('pointerover', over); };
+  });
+</script>

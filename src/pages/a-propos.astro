@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Team from '../components/Team.astro';
+import Stats from '../components/Stats.astro';
+---
+<Base title="L'agence" description="Smart Vision Congo, agence de conseil en communication basée à Brazzaville : notre approche, notre vision, notre mission et notre équipe.">
+  <PageHead kicker="Bienvenue chez Smart Vision" title="Un acteur majeur de la communication congolaise" lead="Nous sommes une agence de conseil en communication qui met son sens de l'innovation, sa créativité et son expertise au service des marques et des entreprises." who="sthen" note={['Sthen BANTOU', 'Chargée administrative, financière & RH']} />
+  <section class="office wrap">
+    <figure data-reveal="scale"><div><img src="/images/misc/contact.webp" width="1024" height="630" alt="Les bureaux de Smart Vision à Brazzaville" data-parallax="0.12" /></div></figure>
+    <div class="office__text">
+      <p class="manifesto__text" data-light>Basée à Brazzaville, notre agence propose des solutions adaptées aux réalités du marché congolais, avec les dernières avancées technologiques.</p>
+    </div>
+  </section>
+  <section class="duo wrap">
+    <article class="stage" data-tilt><h2>Notre vision</h2><p>Dépasser les attentes et garantir votre satisfaction par des résultats exceptionnels.</p></article>
+    <article class="glass" data-tilt><h2>Notre mission</h2><p>Transformer vos idées en réussites, avec des services fiables et complets pour vos projets de communication.</p></article>
+  </section>
+  <Stats />
+  <Team />
+</Base>

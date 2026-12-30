@@ -1,0 +1,25 @@
+---
+import { method } from '../data/site';
+---
+<section class="method wrap" aria-labelledby="method-t">
+  <header class="method__head">
+    <div>
+      <p class="kicker">Notre méthode</p>
+      <h2 id="method-t" data-split="words">Un projet, un tour complet</h2>
+    </div>
+    <figure class="method__who">
+      <i aria-hidden="true"></i>
+      <img data-who src="/cut/euloge-pp.webp" alt="Portrait de Euloge TABALA" loading="lazy" />
+      <figcaption data-float><b>Euloge TABALA</b><span>Développeur web & application</span></figcaption>
+    </figure>
+  </header>
+  <ol class="method__cards">
+    {method.map(([t, d], i) => (
+      <li data-tilt>
+        <div class="method__dial" aria-hidden="true"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" /><circle cx="50" cy="50" r="42" pathLength="1" style={`stroke-dasharray:${(i + 1) / 4} 1`} /></svg><span>{(i + 1) * 90}°</span></div>
+        <h3>{t}</h3>
+        <p>{d}</p>
+      </li>
+    ))}
+  </ol>
+</section>

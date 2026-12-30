@@ -1,0 +1,10 @@
+---
+// Le décor commun : halo orange, carrés de verre et anneaux du logo.
+const { rings = true, tiles = true } = Astro.props;
+const spots = [[0, 0], [1, 1], [2, 0], [0, 2], [3, 1]];
+---
+<div class="deco" aria-hidden="true">
+  <i class="deco__glow"></i>
+  {tiles && <div class="deco__tiles">{spots.map(([x, y]) => <i style={`--x:${x};--y:${y}`}></i>)}</div>}
+  {rings && <div class="deco__rings"><svg viewBox="0 0 200 200"><circle class="r-g" cx="100" cy="100" r="96" /><circle class="r-y" cx="103" cy="98" r="90" /><circle class="r-r" cx="96" cy="103" r="84" /></svg></div>}
+</div>

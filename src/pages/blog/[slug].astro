@@ -1,0 +1,18 @@
+---
+import { dim } from '../../data/dim';
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import posts from '../../data/posts.json';
+export const getStaticPaths = () => posts.map((a) => ({ params: { slug: a.slug }, props: { a } }));
+const { a } = Astro.props;
+---
+<Base title={a.title.length > 48 ? a.title.slice(0, 45).trim() + '…' : a.title} description={a.desc}>
+  <div class="post">
+    <PageHead kicker={`${a.cat}, ${a.date}`} title={a.title} />
+    <article class="prose wrap">
+      <figure data-reveal="scale"><img src={`/images/blog/${a.image}.webp`} {...dim(`/images/blog/${a.image}.webp`)} alt={a.title} /></figure>
+      <div set:html={a.body} />
+      <p class="prose__end"><a class="btn" href="/blog.html"><span>Retour au blog</span></a> <a class="btn btn--orange" href="/contact.html"><span>Parler de votre projet</span></a></p>
+    </article>
+  </div>
+</Base>
