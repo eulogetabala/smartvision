@@ -27,3 +27,4 @@ pnpm-debug.log*
 .shots/
 .shots.log
 .impeccable/
+dist-pages/
