@@ -41,7 +41,7 @@ export const method = [
 export const stats = [
   [50, 'clients'],
   [9, 'personnes qualifiées'],
-  [8, "années d'existence"],
+  [6, "années d'existence"],
   [15, 'consultants nationaux et internationaux'],
 ];
 
